@@ -2,6 +2,8 @@
 
 `NetworkInspectorKit` is a DEBUG-only, in-app network inspector for Swift apps. It captures REST and GraphQL requests made by an instrumented `URLSession`, keeps a bounded in-memory timeline, redacts secrets before storage, and exports sanitized HAR or JSON without a proxy or backend.
 
+[![CI](https://github.com/naswadani/NetworkInspectorKit/actions/workflows/ci.yml/badge.svg)](https://github.com/naswadani/NetworkInspectorKit/actions/workflows/ci.yml)
+
 Licensed under the [MIT License](LICENSE).
 
 ## Requirements
@@ -12,7 +14,13 @@ Licensed under the [MIT License](LICENSE).
 
 ## Install with Swift Package Manager
 
-In Xcode, choose **File → Add Package Dependencies…** and select this repository/package. Add the `NetworkInspectorKit` product to the app's Debug configuration. The library's public implementation is conditionally compiled under `#if DEBUG`, so the Release module contains no inspector symbols.
+In Xcode, choose **File → Add Package Dependencies…** and enter:
+
+```text
+https://github.com/naswadani/NetworkInspectorKit.git
+```
+
+Add the `NetworkInspectorKit` product to the app's Debug configuration. The library's public implementation is conditionally compiled under `#if DEBUG`, so the Release module contains no inspector symbols.
 
 Always conditionally import it in the consumer:
 
