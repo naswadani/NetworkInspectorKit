@@ -1,0 +1,46 @@
+name: NetworkInspectorExampleApp
+options:
+  bundleIdPrefix: com.example.networkinspectorkit
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+packages:
+  NetworkInspectorKit:
+    path: ..
+targets:
+  NetworkInspectorExampleApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: .
+        includes:
+          - "*.swift"
+    dependencies:
+      - package: NetworkInspectorKit
+        product: NetworkInspectorKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.networkinspectorkit.demo
+        PRODUCT_NAME: NetworkInspector Demo
+        SWIFT_VERSION: 5.9
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: YES
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Network Inspector
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+schemes:
+  NetworkInspectorExampleApp:
+    build:
+      targets:
+        NetworkInspectorExampleApp: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    archive:
+      config: Release
