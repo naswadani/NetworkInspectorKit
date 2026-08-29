@@ -16,7 +16,7 @@ public enum SessionExporter {
         let root: [String: Any] = [
             "log": [
                 "version": "1.2",
-                "creator": ["name": "NetworkInspectorKit", "version": "1.0.0"],
+                "creator": ["name": "NetworkInspectorKit", "version": "0.1.0"],
                 "entries": entries
             ]
         ]
